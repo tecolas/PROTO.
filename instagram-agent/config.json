@@ -1,0 +1,14 @@
+{
+  "marca": "Jaguar Niche",
+  "instagram": "@jaguarniche.co",
+  "metricool_blog_id": "8211814",
+  "fuso_horario": "America/Sao_Paulo",
+  "github_repo": "tecolas/PROTO.",
+  "pasta_produtos": "produtos",
+  "posts_por_semana": 4,
+  "dias_preferidos": ["segunda", "quarta", "sexta", "sabado"],
+  "horario_padrao": "19:00",
+  "minutos_para_publicar_agora": 3,
+  "max_hashtags": 12,
+  "conteudo_gerado_por_ia": false
+}
