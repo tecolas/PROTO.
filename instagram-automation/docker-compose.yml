@@ -1,0 +1,28 @@
+services:
+  web:
+    build: .
+    env_file: .env
+    environment:
+      DATABASE_PATH: /app/data/app.db
+      UPLOAD_DIR: /app/data/uploads
+    ports:
+      - "127.0.0.1:3000:3000"   # coloque um proxy HTTPS (Caddy/Nginx) na frente
+    volumes:
+      - app-data:/app/data
+    restart: unless-stopped
+
+  worker:
+    build: .
+    command: ["npx", "tsx", "src/worker/index.ts"]
+    env_file: .env
+    environment:
+      DATABASE_PATH: /app/data/app.db
+      UPLOAD_DIR: /app/data/uploads
+    volumes:
+      - app-data:/app/data
+    depends_on:
+      - web
+    restart: unless-stopped
+
+volumes:
+  app-data:
